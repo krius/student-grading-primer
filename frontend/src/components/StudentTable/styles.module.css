@@ -54,6 +54,7 @@
 .C  { background: #fef9e3; color: #8a7b0d; }
 .P  { background: #f5e8e5; color: var(--accent); }
 .F  { background: var(--danger-soft); color: var(--danger); }
+.NA { background: #edf0f2; color: #5f6b74; }
 
 .emptyState {
   margin: 0;

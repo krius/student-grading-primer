@@ -23,7 +23,7 @@ export default function StudentTable({ students, onEdit, onDelete }) {
               <td><code className={S.courseCode}>{s.course}</code></td>
               <td>
                 <span className={`${S.markBadge} ${S[gradeClass(s.mark)]}`}>
-                  {s.mark}
+                  {s.mark == null ? 'N/A' : s.mark}
                 </span>
               </td>
               <td>
@@ -55,6 +55,7 @@ export default function StudentTable({ students, onEdit, onDelete }) {
 }
 
 const gradeClass = (mark) => {
+  if (mark == null) return 'NA'
   if (mark >= 85) return 'HD'
   if (mark >= 75) return 'D'
   if (mark >= 65) return 'C'

@@ -16,8 +16,16 @@ export default function StudentForm({ onSubmit }) {
     const name = form.name.trim()
     const course = form.course.trim()
     if (!name || !course) return
-    const mark = form.mark === '' ? 0 : Math.min(100, Math.max(0, Number(form.mark) || 0))
-    onSubmit({ name, course, mark })
+
+    const payload = { name, course }
+    const rawMark = form.mark.trim()
+    if (rawMark !== '') {
+      const parsed = Number(rawMark)
+      if (!Number.isFinite(parsed)) return
+      payload.mark = Math.min(100, Math.max(0, Math.trunc(parsed)))
+    }
+
+    onSubmit(payload)
     setForm(emptyForm)
   }
 
@@ -48,14 +56,14 @@ export default function StudentForm({ onSubmit }) {
         />
       </div>
       <div className={S.formRow}>
-        <label htmlFor="mark">Mark (0-100)</label>
+        <label htmlFor="mark">Mark (0-100, optional)</label>
         <input
           id="mark"
           name="mark"
           type="number"
           min="0"
           max="100"
-          placeholder="0"
+          placeholder="optional"
           value={form.mark}
           onChange={handleChange}
         />

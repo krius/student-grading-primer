@@ -57,7 +57,7 @@ export default function EditStudentModal({ student, onSave, onClose }) {
             />
           </div>
           <div className={S.formRow}>
-            <label htmlFor="edit-mark">Mark (0-100, optional)</label>
+            <label htmlFor="edit-mark">Mark (0–100)</label>
             <input
               id="edit-mark"
               type="number"

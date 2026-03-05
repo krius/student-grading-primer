@@ -10,11 +10,30 @@ services:
     ports:
       - "5432:5432"
 
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db_data:/var/lib/postgresql/data
+
   backend:
     # TODO: you will need to add to this
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_NAME: marksdb
+      DB_USER: marksuser
+      DB_PASSWORD: markspass
+    depends_on:
+      - db
+    ports:
+       - "5000:5000"
 
   frontend:
     # TODO: you will need to add to this
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
 
   automark:
     build: ./automark
@@ -23,3 +42,6 @@ services:
       - db
     profiles:
       - debug
+
+volumes:
+  db_data:

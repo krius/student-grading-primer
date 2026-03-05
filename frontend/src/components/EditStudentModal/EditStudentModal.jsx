@@ -1,21 +1,29 @@
 import { useState, useEffect } from 'react'
 import S from './styles.module.css'
 
+const markToInput = (mark) => (mark == null ? '' : String(mark))
+
 export default function EditStudentModal({ student, onSave, onClose }) {
   const [name, setName] = useState(student.name)
   const [course, setCourse] = useState(student.course)
-  const [mark, setMark] = useState(String(student.mark))
+  const [mark, setMark] = useState(markToInput(student.mark))
 
   useEffect(() => {
     setName(student.name)
     setCourse(student.course)
-    setMark(String(student.mark))
+    setMark(markToInput(student.mark))
   }, [student])
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const m = Math.min(100, Math.max(0, Number(mark) || 0))
-    onSave(student.id, { name: name.trim(), course: course.trim(), mark: m })
+    const payload = { name: name.trim(), course: course.trim() }
+    const rawMark = mark.trim()
+    if (rawMark !== '') {
+      const parsed = Number(rawMark)
+      if (!Number.isFinite(parsed)) return
+      payload.mark = Math.min(100, Math.max(0, Math.trunc(parsed)))
+    }
+    onSave(student.id, payload)
   }
 
   return (
